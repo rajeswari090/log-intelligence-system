@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Intelligence System - Real-time Analytics Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/charts.css">
+    <link rel="stylesheet" href="css/tables.css">
+    <link rel="stylesheet" href="css/patterns.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                    <h1>Log Intelligence System</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="refreshBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                        Refresh
+                    </button>
+                    <div class="status-indicator">
+                        <span class="status-dot status-active"></span>
+                        <span class="status-text">Live</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-main">
+        <div class="container">
+            
+            <!-- Overview Cards -->
+            <section class="overview-section">
+                <h2 class="section-title">System Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Logs</div>
+                            <div class="stat-value" id="totalLogs">
+                                <span class="loading-skeleton">0</span>
+                            </div>
+                            <div class="stat-change stat-change-positive" id="logsChange">
+                                <span>↑ 0%</span> vs last hour
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-warning">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">4xx Error Rate</div>
+                            <div class="stat-value" id="error4xxRate">
+                                <span class="loading-skeleton">0%</span>
+                            </div>
+                            <div class="stat-change stat-change-negative" id="error4xxChange">
+                                <span>↑ 0%</span> vs last hour
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-danger">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">5xx Error Rate</div>
+                            <div class="stat-value" id="error5xxRate">
+                                <span class="loading-skeleton">0%</span>
+                            </div>
+                            <div class="stat-change stat-change-negative" id="error5xxChange">
+                                <span>↑ 0%</span> vs last hour
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-success">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Requests/Min</div>
+                            <div class="stat-value" id="requestsPerMin">
+                                <span class="loading-skeleton">0</span>
+                            </div>
+                            <div class="stat-change stat-change-neutral" id="rpmChange">
+                                <span>→ 0%</span> vs last hour
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Natural Language Search -->
+            <section class="search-section">
+                <h2 class="section-title">AI-Powered Search</h2>
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            class="search-input" 
+                            placeholder='Try: "Show all 500 errors in the last hour" or "Find suspicious activity"'
+                        >
+                        <button class="btn btn-primary" id="searchBtn">Search</button>
+                    </div>
+                    <div class="search-suggestions">
+                        <span class="suggestion-label">Suggested queries:</span>
+                        <button class="suggestion-chip" data-query="Show all 500 errors in the last hour">500 errors</button>
+                        <button class="suggestion-chip" data-query="Find suspicious activity">Suspicious activity</button>
+                        <button class="suggestion-chip" data-query="Top traffic sources">Traffic sources</button>
+                        <button class="suggestion-chip" data-query="Failed login attempts">Failed logins</button>
+                    </div>
+                </div>
+
+                <!-- Search Results -->
+                <div class="search-results" id="searchResults" style="display: none;">
+                    <div class="search-results-header">
+                        <h3 id="searchResultsTitle">Search Results</h3>
+                        <button class="btn btn-text" id="clearSearchBtn">Clear</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="searchResultsTable">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>IP Address</th>
+                                    <th>Method</th>
+                                    <th>Endpoint</th>
+                                    <th>Status</th>
+                                    <th>User Agent</th>
+                                </tr>
+                            </thead>
+                            <tbody id="searchResultsBody">
+                                <!-- Results populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <span id="searchResultsCount">0 results found</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Requests Over Time</h3>
+                            <div class="chart-controls">
+                                <select id="timeRangeSelect" class="chart-select">
+                                    <option value="1h">Last Hour</option>
+                                    <option value="6h">Last 6 Hours</option>
+                                    <option value="24h" selected>Last 24 Hours</option>
+                                    <option value="7d">Last 7 Days</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="timeSeriesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Top 10 Endpoints</h3>
+                            <div class="chart-legend">
+                                <span class="legend-item"><span class="legend-color" style="background: #4f46e5;"></span> Traffic</span>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="endpointsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Top IPs Table -->
+            <section class="table-section">
+                <h2 class="section-title">Top IP Addresses</h2>
+                <div class="table-container">
+                    <table class="data-table" id="topIpsTable">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>IP Address</th>
+                                <th>Request Count</th>
+                                <th>Traffic Share</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topIpsBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- AI Pattern Detection -->
+            <section class="patterns-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                        AI Security Intelligence
+                    </h2>
+                    <button class="btn btn-secondary" id="analyzeBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        Analyze Now
+                    </button>
+                </div>
+
+                <div id="patternsContainer" class="patterns-container">
+                    <div class="empty-state">
+                        <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                        <h3>No Analysis Yet</h3>
+                        <p>Click "Analyze Now" to detect security patterns and anomalies</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 Log Intelligence System. Built for scale.</p>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Documentation</a>
+                    <a href="#" class="footer-link">API</a>
+                    <a href="#" class="footer-link">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/patterns.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
